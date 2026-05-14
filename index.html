@@ -254,11 +254,12 @@
         const passInput = document.getElementById('pass-input');
         const passHint = document.getElementById('pass-hint');
         const funnyReplies = [
-            "အွန်းးး မှားတယ်၊ ပြန်စဉ်းစားကြည့်ဦး 😂",
+            "ရော် မှားတယ်ချစ်ရဲ့၊ ပြန်စဉ်းစားကြည့်ဦး 😂",
             "ဒီလောက်လွယ်တာကို မှားရလားးးး 🙄",
-            "ဟဲ့... ငါ့ကိုမချစ်ဘူးလား password တောင်မသိဘူး 🥺",
+            "ဟောဗျာ... မောင့်ကိုမချစ်ဘူးလား password တောင်မသိဘူး 🥺",
             "Try again my baby! 😂",
-            "Password က 'ငါ့ကိုနမ်း' မဟုတ်ဘူးနော်၊ သေချာစဉ်းစား! 😜"
+            "Password က kiss me😘 မဟုတ်ဘူးနော်၊ သေချာစဉ်းစား! 😜",
+            "နောက်တစ်ခါမှားရင်တော့ အာဘွားပေးတော့မှာနော် 😘"
         ];
 
         function checkPassword() {
@@ -291,7 +292,7 @@
         const fullUnlock = document.getElementById("full-screen-unlock");
 
         let score = 0;
-        const targetScore = 5;
+        const targetScore = 20;
 
         function resetUnlock() {
             fullUnlock.style.display = 'none';
@@ -330,9 +331,9 @@
                 timerBox.style.display = 'block';
                 msgDiv.style.display = 'block';
                 typeWriter();
-                btn.innerText = 'I Love You 🥺';
+                btn.innerText = 'I Love You 😘';
             } 
-            else if (btn.innerText === 'I Love You 🥺') {
+            else if (btn.innerText === 'I Love You 😘') {
                 music.play().catch(e => console.log("Music play blocked"));
                 overlay.style.display = 'block';
                 btn.innerText = 'Forever & Always ❤️';
