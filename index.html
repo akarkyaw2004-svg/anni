@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>For You ❤️</title>
+    <title>For Chit Ma Wa Lay ❤️</title>
     <style>
         @import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Poppins:wght@300;400;600&display=swap');
 
@@ -11,10 +11,91 @@
             margin: 0;
             padding: 0;
             box-sizing: border-box;
+            touch-action: manipulation;
         }
 
+        /* --- Password Screen (အသစ်) --- */
+        #password-screen {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: #000;
+            z-index: 20000;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            color: #ffb6c1;
+            font-family: 'Poppins', sans-serif;
+            text-align: center;
+            padding: 20px;
+        }
+
+        #password-screen h2 {
+            font-family: 'Dancing Script', cursive;
+            font-size: 32px;
+            margin-bottom: 20px;
+        }
+
+        #pass-input {
+            background: rgba(255, 255, 255, 0.1);
+            border: 2px solid #ffb6c1;
+            padding: 12px 20px;
+            border-radius: 25px;
+            color: #fff;
+            text-align: center;
+            outline: none;
+            margin-bottom: 15px;
+            width: 200px;
+        }
+
+        #pass-hint {
+            font-size: 14px;
+            color: #ff4d6a;
+            min-height: 20px;
+            margin-bottom: 10px;
+        }
+
+        /* --- Loading Screen Effect --- */
+        #loading-screen {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: #000;
+            z-index: 9999;
+            display: none; /* Password မှန်မှ ပြမယ် */
+            animation: screenFadeOut 2.5s ease-in-out forwards;
+            pointer-events: none;
+        }
+
+        @keyframes screenFadeOut {
+            0% { opacity: 1; }
+            100% { opacity: 0; visibility: hidden; }
+        }
+
+        /* --- Full Screen Unlock Message --- */
+        #full-screen-unlock {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(26, 10, 26, 0.95);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 10000;
+            text-align: center;
+            cursor: pointer;
+        }
+
+        .unlock-content {
+            font-family: 'Dancing Script', cursive;
+            color: #ffb6c1;
+            font-size: 45px;
+            text-shadow: 0 0 20px rgba(255, 77, 106, 0.8);
+            animation: heart-glow 2s infinite alternate;
+        }
+
+        @keyframes heart-glow { from { transform: scale(1); } to { transform: scale(1.05); } }
+
         body {
-            background: linear-gradient(to bottom, #0f2027, #203a43, #2c5364);
+            background: linear-gradient(135deg, #1a0a1a, #4a1e2a, #1a0a1a);
             height: 100vh;
             display: flex;
             justify-content: center;
@@ -24,376 +105,307 @@
             position: relative;
         }
 
-        /* Animated Background Elements */
-        .particle {
+        .rose-petal {
             position: absolute;
-            border-radius: 50%;
-            background: rgba(255, 255, 255, 0.8);
-            animation: float 5s infinite ease-in-out alternate;
-            pointer-events: none;
+            background-color: #ff4d6a;
+            border-radius: 150% 0 150% 0;
+            animation: falling 5s linear infinite;
+            filter: blur(0.5px);
             z-index: 1;
-        }
-
-        .heart-bg {
-            position: absolute;
-            color: rgba(255, 77, 106, 0.3);
-            animation: floatUp 8s linear infinite;
             pointer-events: none;
-            z-index: 1;
         }
 
-        @keyframes float {
-            0% { transform: translateY(0px) scale(1); }
-            100% { transform: translateY(-20px) scale(1.2); }
+        @keyframes falling {
+            0% { transform: translate(0, -10vh) rotate(0deg); opacity: 0; }
+            10% { opacity: 0.8; }
+            100% { transform: translate(100px, 110vh) rotate(360deg); opacity: 0; }
         }
 
-        @keyframes floatUp {
-            0% { transform: translateY(100vh) rotate(0deg); opacity: 1; }
-            100% { transform: translateY(-10vh) rotate(360deg); opacity: 0; }
-        }
-
-        /* Glassmorphism Card */
         .glass-card {
-            background: rgba(255, 255, 255, 0.1);
-            backdrop-filter: blur(15px);
-            -webkit-backdrop-filter: blur(15px);
-            border: 1px solid rgba(255, 255, 255, 0.2);
+            background: rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 182, 193, 0.2);
             width: 90%;
             max-width: 380px;
             padding: 40px 25px;
-            border-radius: 25px;
-            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+            border-radius: 30px;
+            box-shadow: 0 0 40px rgba(255, 77, 106, 0.2);
             text-align: center;
             z-index: 10;
             color: white;
-            animation: fadeIn 1.5s ease-out;
+            opacity: 0;
         }
 
-        @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(30px); }
-            to { opacity: 1; transform: translateY(0); }
+        .card-active { animation: cardEntrance 2s ease-out forwards; }
+
+        @keyframes cardEntrance {
+            0% { opacity: 0; transform: translateY(30px); }
+            100% { opacity: 1; transform: translateY(0); }
         }
 
-        .title {
-            font-family: 'Dancing Script', cursive;
-            font-size: 38px;
-            color: #ffb6c1;
-            margin-bottom: 5px;
-            text-shadow: 0 2px 4px rgba(0,0,0,0.3);
-        }
-
-        .subtitle {
-            font-size: 16px;
-            font-weight: 300;
-            margin-bottom: 25px;
-            letter-spacing: 1px;
-            color: #e0e0e0;
-        }
-
-        .highlight-name {
-            color: #ff4d6a;
-            font-weight: 600;
-            font-size: 20px;
-            display: block;
-            margin-top: 5px;
-        }
-
-        .center-heart {
-            font-size: 60px;
-            margin: 20px 0;
-            animation: pulse 1.2s infinite;
-            display: inline-block;
-            filter: drop-shadow(0 0 15px rgba(255, 77, 106, 0.8));
-        }
-
-        @keyframes pulse {
-            0% { transform: scale(1); }
-            50% { transform: scale(1.15); }
-            100% { transform: scale(1); }
-        }
+        .title { font-family: 'Dancing Script', cursive; font-size: 42px; color: #ffb6c1; margin-bottom: 10px; }
+        .center-heart { font-size: 70px; margin: 25px 0; animation: heartbeat 1.5s infinite; }
+        @keyframes heartbeat { 0%, 100% { transform: scale(1); } 15% { transform: scale(1.2); } }
 
         .timer-container {
-            background: rgba(0, 0, 0, 0.2);
-            padding: 20px 15px;
-            border-radius: 15px;
-            margin-bottom: 25px;
-            border: 1px solid rgba(255, 255, 255, 0.1);
+            display: none;
+            background: rgba(255, 255, 255, 0.05);
+            padding: 20px;
+            border-radius: 20px;
+            margin-bottom: 30px;
         }
 
-        .timer-title {
-            font-size: 12px;
-            text-transform: uppercase;
-            letter-spacing: 2px;
-            margin-bottom: 15px;
-            color: #ffb6c1;
-        }
-
-        .timer-values {
-            display: flex;
-            justify-content: center;
-            gap: 25px;
-        }
-
-        .time-box {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-        }
-
-        .time-num {
-            font-size: 28px;
-            font-weight: 600;
-            color: #ffffff;
-            text-shadow: 0 2px 5px rgba(0,0,0,0.5);
-        }
-
-        .time-label {
-            font-size: 11px;
-            font-weight: 300;
-            color: #e0e0e0;
-            margin-top: 2px;
-            text-transform: uppercase;
-            letter-spacing: 1px;
-        }
+        .timer-values { display: flex; justify-content: center; gap: 15px; }
+        .time-box { background: rgba(0, 0, 0, 0.2); padding: 10px; border-radius: 12px; min-width: 70px; }
+        .time-num { font-size: 26px; font-weight: 600; color: #ffb6c1; }
+        .time-label { font-size: 10px; text-transform: uppercase; opacity: 0.8; }
 
         .btn {
-            background: linear-gradient(45deg, #ff4d6a, #ff7b93);
+            background: linear-gradient(45deg, #ff4d6a, #ff8fa3);
             color: white;
             border: none;
-            padding: 12px 30px;
-            border-radius: 30px;
+            padding: 16px 40px;
+            border-radius: 50px;
             font-size: 16px;
             font-weight: 600;
             cursor: pointer;
-            box-shadow: 0 4px 15px rgba(255, 77, 106, 0.5);
-            transition: all 0.3s ease;
-            font-family: 'Poppins', sans-serif;
-            margin-top: 10px;
+            box-shadow: 0 5px 20px rgba(255, 77, 106, 0.4);
+            transition: 0.3s;
+            position: relative;
+            z-index: 20;
         }
 
-        .btn:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 6px 20px rgba(255, 77, 106, 0.7);
-        }
-
-        .btn:active {
-            transform: translateY(1px);
-        }
+        .btn:active { transform: scale(0.92); }
 
         .secret-message {
             display: none;
-            margin-top: 20px;
-            font-size: 15px;
-            font-style: italic;
-            line-height: 1.5;
+            margin-top: 25px;
+            font-size: 16px;
+            font-family: 'Dancing Script', cursive;
             color: #ffd1dc;
-            animation: fadeIn 1s;
+            min-height: 50px;
         }
 
-        /* Full-screen overlay for photos and hearts */
-        .photo-heart-overlay {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100vw;
-            height: 100vh;
-            pointer-events: none; /* Let clicks pass through */
-            z-index: 5;
-            display: none; /* Hidden by default */
-        }
+        .photo-overlay { position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; z-index: 100; display: none; }
+        .floating-photo, .tulip-icon { position: absolute; cursor: pointer; animation: floatUp 7s linear forwards; }
+        .floating-photo { width: 90px; height: 90px; border-radius: 50%; border: 4px solid #fff; object-fit: cover; }
+        .tulip-icon { font-size: 40px; }
 
-        /* Style for floating photos */
-        .floating-photo-container {
+        .mini-heart {
             position: absolute;
-            width: 80px;
-            height: 80px;
-            border-radius: 50%;
-            overflow: hidden;
-            border: 3px solid white;
-            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
-            animation: floatUp 6s linear forwards;
-            opacity: 0;
-        }
-        
-        .floating-photo-container img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
+            pointer-events: none;
+            font-size: 24px;
+            z-index: 110;
+            animation: scatter 0.8s ease-out forwards;
         }
 
-        .floating-heart {
-            position: absolute;
-            color: #ff4d6a;
-            font-size: 20px;
-            animation: floatUp 4s linear forwards;
-            opacity: 0;
+        @keyframes scatter {
+            0% { transform: translate(-50%, -50%) scale(1); opacity: 1; }
+            100% { transform: translate(calc(-50% + var(--x)), calc(-50% + var(--y))) scale(0.5); opacity: 0; }
+        }
+
+        @keyframes floatUp {
+            0% { transform: translateY(110vh) rotate(0deg); opacity: 0; }
+            10% { opacity: 1; }
+            90% { opacity: 1; }
+            100% { transform: translateY(-20vh) rotate(360deg); opacity: 0; }
         }
     </style>
 </head>
 <body>
 
-    <div class="photo-heart-overlay" id="overlay"></div>
+    <div id="password-screen">
+        <h2>Enter The Magic Word</h2>
+        <input type="password" id="pass-input" placeholder="Hint: l _ _ e">
+        <div id="pass-hint"></div>
+        <button class="btn" onclick="checkPassword()">Unlock</button>
+    </div>
 
-    <div class="glass-card">
-        <div class="title">Our Love Story</div>
-        <div class="subtitle">Specially made for <span class="highlight-name">Chit Ma Wa Lay ❤️</span></div>
-        
-        <div class="center-heart">💖</div>
+    <div id="loading-screen"></div>
 
-        <div class="timer-container">
-            <div class="timer-title">Together For</div>
-            <div class="timer-values" id="timer">
-                </div>
-        </div>
-
-        <button class="btn" onclick="revealMessage()">Tap for a Surprise</button>
-        
-        <div class="secret-message" id="msg">
-            "You are the best thing that ever happened to me. <br>I promise to always make you smile."
+    <div id="full-screen-unlock" onclick="resetUnlock()">
+        <div class="unlock-content">
+            You Unlocked My Love! 🔓❤️<br>
+            <span style="font-size: 22px; opacity: 0.8;">(Tap anywhere to continue)</span>
         </div>
     </div>
 
-    <audio id="bgMusic" src="music.mp3"></audio> 
-    
+    <div class="photo-overlay" id="overlay"></div>
+
+    <div class="glass-card" id="main-card">
+        <div class="title">Our Love Journey</div>
+        <p style="font-size: 13px; opacity: 0.8;">To the most beautiful girl, <span style="color:#ffb6c1; font-weight:600;">Chit Ma Wa Lay ❤️</span></p>
+        
+        <div class="center-heart">💖</div>
+
+        <div id="timerBox" class="timer-container">
+            <p style="font-size: 10px; margin-bottom: 15px; letter-spacing: 2px;">WE'VE SHARED</p>
+            <div class="timer-values" id="timer"></div>
+        </div>
+
+        <button class="btn" id="mainBtn">Tap for a Surprise</button>
+        <div class="secret-message" id="msg"></div>
+    </div>
+
+    <audio id="bgMusic" src="music.mp3" loop preload="auto"></audio> 
+
     <script>
-        // ဓာတ်ပုံဖိုင်နာမည်များကို ဒီမှာ ထည့်ပေးပါ
-        const photoUrls = [
-            'baby.jpg', 
-            'baby.jpg', 
-            'baby.jpg'
+        const passInput = document.getElementById('pass-input');
+        const passHint = document.getElementById('pass-hint');
+        const funnyReplies = [
+            "အွန်းးး မှားတယ်၊ ပြန်စဉ်းစားကြည့်ဦး 😂",
+            "ဒီလောက်လွယ်တာကို မှားရလားးးး 🙄",
+            "ဟဲ့... ငါ့ကိုမချစ်ဘူးလား password တောင်မသိဘူး 🥺",
+            "Try again my baby! 😂",
+            "Password က 'ငါ့ကိုနမ်း' မဟုတ်ဘူးနော်၊ သေချာစဉ်းစား! 😜"
         ];
 
-        // Background Effects (Initial)
-        function createParticles() {
-            const body = document.querySelector('body');
-            for(let i=0; i<30; i++) {
-                let star = document.createElement('div');
-                star.classList.add('particle');
-                star.style.width = Math.random() * 4 + 'px';
-                star.style.height = star.style.width;
-                star.style.left = Math.random() * 100 + 'vw';
-                star.style.top = Math.random() * 100 + 'vh';
-                star.style.animationDelay = Math.random() * 5 + 's';
-                body.appendChild(star);
+        function checkPassword() {
+            const val = passInput.value.toLowerCase();
+            if (val === "love") {
+                document.getElementById('password-screen').style.display = 'none';
+                document.getElementById('loading-screen').style.display = 'block';
+                setTimeout(() => {
+                    document.getElementById('main-card').classList.add('card-active');
+                    createRosePetals();
+                }, 1000);
+            } else {
+                const randomMsg = funnyReplies[Math.floor(Math.random() * funnyReplies.length)];
+                passHint.innerText = randomMsg;
+                passInput.value = "";
             }
-
-            setInterval(() => {
-                let heart = document.createElement('div');
-                heart.classList.add('heart-bg');
-                heart.innerHTML = ['❤️', '💖', '✨'][Math.floor(Math.random() * 3)];
-                heart.style.left = Math.random() * 100 + 'vw';
-                heart.style.fontSize = Math.random() * 20 + 10 + 'px';
-                body.appendChild(heart);
-                setTimeout(() => { heart.remove(); }, 8000);
-            }, 800);
         }
-        createParticles();
 
-        // Anniversary Date (Year-Month-Day Format for absolute accuracy)
-        const startDate = new Date("2023-01-16T00:00:00"); 
+        // Enter key နှိပ်ရင်လည်း အလုပ်လုပ်အောင်
+        passInput.addEventListener("keypress", (e) => {
+            if (e.key === "Enter") checkPassword();
+        });
+
+        const startDate = new Date("2023-01-16T00:00:00");
+        const btn = document.getElementById("mainBtn");
+        const msgDiv = document.getElementById("msg");
+        const timerBox = document.getElementById("timerBox");
+        const music = document.getElementById("bgMusic");
+        const overlay = document.getElementById("overlay");
+        const fullUnlock = document.getElementById("full-screen-unlock");
+
+        let score = 0;
+        const targetScore = 5;
+
+        function resetUnlock() {
+            fullUnlock.style.display = 'none';
+            score = 0;
+        }
+
+        const photoList = ['baby.jpg','baby2.jpeg','baby3.jpeg','baby4.jpeg','baby5.jpeg','baby6.jpeg','baby7.jpeg','baby8.jpeg','baby9.jpeg']; 
 
         function updateTimer() {
-            const now = new Date(); 
-            
+            const now = new Date();
             let years = now.getFullYear() - startDate.getFullYear();
             let months = now.getMonth() - startDate.getMonth();
             let days = now.getDate() - startDate.getDate();
-
-            if (days < 0) {
-                months--;
-                const prevMonthDays = new Date(now.getFullYear(), now.getMonth(), 0).getDate();
-                days += prevMonthDays;
-            }
-
-            if (months < 0) {
-                years--;
-                months += 12;
-            }
-
+            if (days < 0) { months--; days += new Date(now.getFullYear(), now.getMonth(), 0).getDate(); }
+            if (months < 0) { years--; months += 12; }
             document.getElementById('timer').innerHTML = `
-                <div class="time-box"><span class="time-num">${years}</span><span class="time-label">Years</span></div>
-                <div class="time-box"><span class="time-num">${months}</span><span class="time-label">Months</span></div>
-                <div class="time-box"><span class="time-num">${days}</span><span class="time-label">Days</span></div>
+                <div class="time-box"><span class="time-num">${years}</span><br><span class="time-label">Years</span></div>
+                <div class="time-box"><span class="time-num">${months}</span><br><span class="time-label">Months</span></div>
+                <div class="time-box"><span class="time-num">${days}</span><br><span class="time-label">Days</span></div>
             `;
         }
-        
         updateTimer();
-        setInterval(updateTimer, 60000);
 
-        function revealMessage() {
-            const msg = document.getElementById('msg');
-            const btn = document.querySelector('.btn');
-            const music = document.getElementById('bgMusic');
-            const overlay = document.getElementById('overlay');
-            
-            // Check if already in 'I Love You' state to prevent multiple music plays or resets
-            if (btn.innerText !== 'I Love You 🥺') {
-                msg.style.display = 'block';
+        const loveQuote = "In your eyes, I found my home. In your heart, I found my love. I will cherish every second we spend together...";
+        let charI = 0;
+        function typeWriter() {
+            if (charI < loveQuote.length) {
+                msgDiv.innerHTML += loveQuote.charAt(charI);
+                charI++;
+                setTimeout(typeWriter, 50);
+            }
+        }
+
+        btn.addEventListener('click', function() {
+            if (btn.innerText === 'Tap for a Surprise') {
+                timerBox.style.display = 'block';
+                msgDiv.style.display = 'block';
+                typeWriter();
                 btn.innerText = 'I Love You 🥺';
-                btn.style.background = 'linear-gradient(45deg, #ff7b93, #ff4d6a)';
-
-                // Play the music
-                music.play().catch(error => console.log("Autoplay blocked or file not found."));
-
-                // Start the photo/heart animation overlay
+            } 
+            else if (btn.innerText === 'I Love You 🥺') {
+                music.play().catch(e => console.log("Music play blocked"));
                 overlay.style.display = 'block';
-                startFloatingPhotoAnimation();
+                btn.innerText = 'Forever & Always ❤️';
+                btn.style.opacity = '0.6';
+                setInterval(spawnMagic, 600); 
+            }
+        });
+
+        function createRosePetals() {
+            for(let i=0; i<20; i++) {
+                let petal = document.createElement('div');
+                petal.className = 'rose-petal';
+                petal.style.width = Math.random() * 15 + 10 + 'px';
+                petal.style.height = petal.style.width;
+                petal.style.left = Math.random() * 100 + 'vw';
+                petal.style.animationDelay = Math.random() * 5 + 's';
+                document.body.appendChild(petal);
             }
         }
 
-        // Function to create a photo and attached hearts that float up
-        function createFloatingPhotoAndHearts() {
-            const overlay = document.getElementById('overlay');
-            const photoUrl = photoUrls[Math.floor(Math.random() * photoUrls.length)];
-
-            const photoContainer = document.createElement('div');
-            photoContainer.classList.add('floating-photo-container');
-            const img = document.createElement('img');
-            img.src = photoUrl;
-            
-            // Handle image load errors gracefully
-            img.onerror = function() {
-                this.style.display = 'none';
-            };
-            
-            photoContainer.appendChild(img);
-
-            photoContainer.style.left = Math.random() * 80 + 10 + 'vw'; 
-            photoContainer.style.animationDuration = Math.random() * 3 + 4 + 's'; 
-            
-            overlay.appendChild(photoContainer);
-
-            const numHearts = 3 + Math.floor(Math.random() * 2); 
-            for (let i = 0; i < numHearts; i++) {
-                const heart = document.createElement('span');
-                heart.classList.add('floating-heart');
-                heart.innerText = ['❤️', '💖'][Math.floor(Math.random() * 2)];
-                
-                heart.style.left = photoContainer.style.left;
-                heart.style.top = '100vh'; 
-                
-                const heartDelay = Math.random() * 1.5; 
-                const horizontalOffset = (Math.random() - 0.5) * 50 + 'px'; 
-                const verticalOffset = (Math.random() - 0.5) * 20 + 'px'; 
-
-                heart.style.animationDelay = (parseFloat(photoContainer.style.animationDelay) || 0) + heartDelay + 's';
-                heart.style.marginLeft = horizontalOffset;
-                heart.style.marginTop = verticalOffset;
-
-                overlay.appendChild(heart);
-
-                setTimeout(() => { heart.remove(); }, (parseFloat(photoContainer.style.animationDuration) + 1) * 1000); 
+        function handlePop(element, event) {
+            let clientX, clientY;
+            if (event.type.startsWith('touch')) {
+                clientX = event.touches[0].clientX;
+                clientY = event.touches[0].clientY;
+            } else {
+                clientX = event.clientX;
+                clientY = event.clientY;
             }
 
-            setTimeout(() => { photoContainer.remove(); }, (parseFloat(photoContainer.style.animationDuration) + 1) * 1000);
+            score++;
+            if (score === targetScore) fullUnlock.style.display = 'flex';
+
+            for (let i = 0; i < 8; i++) {
+                const heart = document.createElement('div');
+                heart.className = 'mini-heart';
+                heart.innerHTML = '💖';
+                heart.style.left = clientX + 'px';
+                heart.style.top = clientY + 'px';
+                const angle = (Math.PI * 2 / 8) * i;
+                const x = Math.cos(angle) * 100 + 'px';
+                const y = Math.sin(angle) * 100 + 'px';
+                heart.style.setProperty('--x', x);
+                heart.style.setProperty('--y', y);
+                document.body.appendChild(heart);
+                setTimeout(() => heart.remove(), 800);
+            }
+            element.remove();
         }
 
-        function startFloatingPhotoAnimation() {
-            createFloatingPhotoAndHearts();
-            setInterval(createFloatingPhotoAndHearts, 1200); 
-        }
+        function spawnMagic() {
+            const isPhoto = Math.random() > 0.3; 
+            let element;
+            if (isPhoto) {
+                element = document.createElement('img');
+                element.src = photoList[Math.floor(Math.random() * photoList.length)]; 
+                element.className = 'floating-photo';
+                element.onerror = () => { element.remove(); }; 
+            } else {
+                element = document.createElement('div');
+                element.className = 'tulip-icon';
+                element.innerHTML = '🌷'; 
+            }
+            element.style.left = Math.random() * 80 + 10 + 'vw';
+            element.addEventListener('mousedown', (e) => handlePop(element, e));
+            element.addEventListener('touchstart', (e) => {
+                e.preventDefault();
+                handlePop(element, e);
+            }, {passive: false});
 
-    // မှားနေတဲ့ </style> ကို </script> 
-    </script> 
-</body> 
+            overlay.appendChild(element);
+            setTimeout(() => { if (element.parentNode) element.remove(); }, 7000);
+        }
+    </script>
+</body>
 </html>
